@@ -1,22 +1,16 @@
-#!/usr/bin/env python3
-"""Copy the bundled front-page image to the make.fun output directory.
+"""Saturday's front page, delivered as a file.
 
-Standard library only. Deterministic: the output is a byte-for-byte
-copy of the entry.png shipped alongside this file.
+Nothing clever happens here — the picture is already finished and sits
+beside this script, so all this does is place a copy of it where the
+harness expects to find it. Quiet on purpose.
 """
 
-import os
-import shutil
+from os import environ, makedirs
+from pathlib import Path
+from shutil import copyfile
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "entry.png")
-
-
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    shutil.copyfile(SRC, os.path.join(out_dir, "entry.png"))
-
-
-if __name__ == "__main__":
-    main()
+_here = Path(__file__).resolve().parent
+_picture = _here / "entry.png"
+_wanted = environ.get("MAKEFUN_OUTPUT_DIR", "out")
+makedirs(_wanted, exist_ok=True)
+copyfile(_picture, Path(_wanted) / "entry.png")
